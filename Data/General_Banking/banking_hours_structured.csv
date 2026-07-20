@@ -1,0 +1,61 @@
+id,search_text,branch,days,period_label,open_time,close_time,branch_list,notes
+hours_general,"General banking hours.
+What are the banking hours for Laxmi Sunrise Bank?
+When is the bank open?
+What time does the bank open?
+What time does the bank close?
+Bank opening hours.
+Bank working hours.
+Office timing.
+Business hours.
+Opening schedule.
+Branch timing.
+Till what time is the bank open?
+Is the bank open today?",All branches except Hattisar,Monday|Tuesday|Wednesday|Thursday|Friday,Regular schedule,09:00 AM,04:00 PM,,
+hours_general,"Winter banking hours.
+What are the banking hours during the winter schedule?
+Bank hours from Kartik 16 to Magh 15.
+Does the bank close earlier in winter?
+Winter schedule timing.
+Kartik Magh banking hours.
+Seasonal banking hours.",All branches except Hattisar,Monday|Tuesday|Wednesday|Thursday|Friday,Winter schedule (Kartik 16 to Magh 15),09:00 AM,03:30 PM,,
+hours_hattisar,"Hattisar branch hours.
+What are the banking hours for the Hattisar branch?
+Hattisar branch timing.
+When does the Hattisar branch open?
+Does Hattisar branch offer 365 day banking?
+Hattisar working hours.
+Hattisar office timing.",Hattisar,Monday|Tuesday|Wednesday|Thursday|Friday,Regular schedule,09:00 AM,05:30 PM,,365-day banking service
+hours_hattisar,"Hattisar branch weekend hours.
+Is Hattisar branch open on Saturday?
+Is Hattisar branch open on Sunday?
+Hattisar Saturday timing.
+Hattisar Sunday timing.
+Hattisar public holiday hours.
+Is Hattisar open on Dashain, Tihar, or Holi?
+Hattisar holiday hours.",Hattisar,Saturday|Sunday|Public Holiday,Weekend / public holiday schedule,10:00 AM,02:00 PM,,Hattisar branch is closed on Vijaya Dashami Bhai Tika and Holi
+sunday_banking_branches,"Sunday banking.
+Which branches offer Sunday banking?
+Is the bank open on Sunday?
+Sunday opening hours.
+Sunday timing.
+Can I visit the bank on Sunday?
+Sunday hours.
+Which branches are open on Sunday?
+Aitabar banking.",Selected branches only,Sunday,Sunday banking,10:00 AM,02:00 PM,Sallaghari|Attarkhel|New Road (Kathmandu)|Pulchowk|Pharping|Birtamod|Biratnagar - Hanuman Das Road|Janakpur - Bhanu Chowk|Birgunj - Adarshnagar|Hetauda|Narayanghat - Lions Chowk|Butwal - Amarpath|Pokhara - New Road|Tulsipur|Nepalgunj - Karkando Chowk|Surkhet - Birendra Chowk|Dhangadi - Laxmi Narayan Chowk,Sunday banking is available ONLY at these listed branches
+saturday_closure_policy,"Saturday banking.
+Saturday opening.
+Saturday hours.
+Are all branches closed on Saturdays?
+Is the bank open on Saturday?
+Can I visit on Saturday?
+Saturday timing.
+Weekend banking.
+Shanibar banking.",All branches except Hattisar,,,,,,All branches are closed on Saturdays except the Hattisar branch (365-day banking service)
+sunday_closure_policy,"Sunday closure.
+Is the bank closed on Sunday?
+Are all branches closed on Sunday?
+Which branches are closed on Sunday?
+Do all branches open on Sunday?
+Sunday holiday.
+Aitabar banking closed.",All branches except Hattisar and the 17 Sunday banking branches,,,,,,"All branches are closed on Sunday EXCEPT the Hattisar branch (365-day banking, 10:00 AM - 02:00 PM) and the 17 branches listed under Sunday banking (10:00 AM - 02:00 PM). Every other branch is closed with no service on Sunday."
