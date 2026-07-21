@@ -1,17 +1,4 @@
-"""
-Diagnostic: inspect exactly what's stored in the live vectorstore for the
-banking-hours structured facts, bypassing the app entirely.
 
-Run this from your project root (same place you run ingestion/ingest.py):
-
-    python inspect_vectorstore.py
-
-It answers three questions directly, no guessing:
-1. Is a Hattisar row (weekend/holiday hours) present in the collection at all?
-2. Does it have is_structured="true" set correctly?
-3. What does retrieve_documents() actually hand to the LLM for the exact
-   Sunday-banking query -- i.e. reproduce the real context_block.
-"""
 import asyncio
 import chromadb
 from chromadb.utils import embedding_functions
@@ -35,8 +22,6 @@ def main():
 
     print(f"Total records in collection: {collection.count()}\n")
 
-    # 1. Every row whose metadata marks it as structured, no similarity
-    #    search involved -- this is the ground truth for what ingest.py put in.
     structured = collection.get(
         where={"is_structured": "true"},
         include=["documents", "metadatas"],
@@ -88,8 +73,7 @@ def main():
                 "second check below to see the exact context block sent to the LLM."
             )
 
-    # 2. Reproduce exactly what retrieve_documents() would send to generation
-    #    for this specific query, so we can see the real context_block.
+
     print("\n" + "=" * 70)
     print("Reproducing retrieval for the actual failing query")
     print("=" * 70)

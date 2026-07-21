@@ -216,7 +216,6 @@ async def generate_answer(state: AgentState) -> AgentState:
             bad_match = contains_banned_lexicon(answer)
 
             if bad_match:
-                print("GENERATION DEBUG: banned lexicon detected, retrying once:", bad_match)
 
                 correction_note = (
                     f'Your previous draft used this banned expression: "{bad_match}". '

@@ -7,7 +7,7 @@ from src.nodes.generation_node import generate_answer
 
 def build_graph():
     """
-    Constructs the state graph for the multilingual chatbot.
+    Construct the state graph for the multilingual chatbot.
     The graph consists of four main nodes:
     1. Language Detection and Translation Node
     2. Intent Classification Node (routes generation to the matching prompt)

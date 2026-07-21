@@ -10,7 +10,6 @@ from config import OPENAI_API_KEY
 PERSIST_DIR = "vectorstore"
 COLLECTION_NAME = "banking_faqs"
 
-# General query against the whole collection (legacy Q&A + structured facts).
 TOP_K = 5
 
 
@@ -21,16 +20,7 @@ STRUCTURED_FIELDS = ["branch", "days", "period_label", "open_time", "close_time"
 
 MIN_SIMILARITY_SCORE = 0.3
 
-# Structured facts are pulled by an explicit metadata filter
-# (is_structured="true"), not by relevance -- they're not being judged
-# against the rest of the collection, so a low raw similarity score to
-# the search query is not evidence of irrelevance the way it is for the
-# general query. Applying the same MIN_SIMILARITY_SCORE cutoff to them
-# risks silently dropping a structured row for the same reason the old
-# STRUCTURED_TOP_K did: a row can be the correct answer while still being
-# a mediocre embedding match for the exact query wording. Structured rows
-# are exempted from the similarity floor; the generation prompt's scoping
-# rules are what decide relevance for these, not distance.
+
 APPLY_MIN_SIMILARITY_TO_STRUCTURED = False
 
 @lru_cache(maxsize=None)
@@ -61,13 +51,7 @@ def _query_chroma_sync(search_query: str) -> dict:
 
 
 def _get_structured_sync() -> dict:
-    """
-    Fetch every structured-fact row directly by metadata filter. Deliberately
-    a plain get(), not a query() -- there is no relevance ranking to do here,
-    we always want the complete table (currently 7 rows), and get() has no
-    n_results/ANN mechanics that could fail. search_query is intentionally
-    not used for this call.
-    """
+
     collection = get_collection()
     return collection.get(
         where={"is_structured": "true"},
@@ -103,13 +87,7 @@ def _general_entries_from_query(results: dict) -> list[dict]:
 
 
 def _structured_entries_from_get(results: dict) -> list[dict]:
-    """
-    Parses a collection.get() response (flat lists, no nested batch dimension,
-    no distances -- get() is an exact filter fetch, not a similarity query).
-    Every row here is exempt from MIN_SIMILARITY_SCORE (see retrieve_documents),
-    so the score value itself is never used to decide inclusion -- it exists
-    only so these entries sort sensibly alongside the general-query results.
-    """
+
     documents = results.get("documents", [])
     metadatas = results.get("metadatas", [])
     ids = results.get("ids", [])
@@ -136,21 +114,7 @@ def _structured_entries_from_get(results: dict) -> list[dict]:
 
 
 async def retrieve_documents(state: AgentState) -> AgentState:
-    """
-    Retrieves relevant documents from the ChromaDB collection.
 
-    Two independent sources, on purpose:
-    - General query: needs english_search_query (from the language node's
-      translation step) since it's a similarity search.
-    - Structured facts: a metadata-filtered get(), no search text involved
-      at all -- it must run even if translation failed or returned empty,
-      since it doesn't depend on it. Gating this behind the search_query
-      check (as an earlier version of this function did) meant a translation
-      hiccup on the Devanagari path silently produced an empty retrieval and
-      a customer-facing "I don't have that information" answer, even though
-      the structured facts needed to answer the question were sitting in the
-      collection the whole time, unrelated to whatever went wrong upstream.
-    """
     search_query = state.get("english_search_query")
 
     try:
@@ -170,10 +134,7 @@ async def retrieve_documents(state: AgentState) -> AgentState:
         else:
             general_query_error = "Empty English search query received."
 
-        # Merge, deduping by id. If the same row shows up in both queries,
-        # keep the structured-query copy -- it carries is_structured=True,
-        # which exempts it from the similarity floor below. Order matters:
-        # structured entries go first so they win the dedupe.
+
         merged_by_id = {}
         for entry in structured_entries + general_entries:
             if entry["id"] not in merged_by_id:
@@ -183,10 +144,7 @@ async def retrieve_documents(state: AgentState) -> AgentState:
 
         print("RETRIEVAL DEBUG:", [(d["source"], round(d["score"], 3), bool(d.get("structured_facts")), d["is_structured"]) for d in retrieved])
 
-        # Structured rows (fetched by exact metadata filter, not by
-        # relevance ranking) are exempt from the similarity floor -- see
-        # APPLY_MIN_SIMILARITY_TO_STRUCTURED above. Only legacy Q&A rows
-        # retrieved by general similarity search get filtered by score.
+
         retrieved = [
             doc for doc in retrieved
             if doc["score"] >= MIN_SIMILARITY_SCORE
@@ -198,8 +156,7 @@ async def retrieve_documents(state: AgentState) -> AgentState:
             doc.pop("id", None)
             doc.pop("is_structured", None)
 
-        # Update the state with retrieved documents. A general-query problem
-        # is reported but does not wipe out structured facts already found.
+        # Update the state with retrieved documents. 
         return {
             **state,
             "retrieved_documents": retrieved,
@@ -208,7 +165,6 @@ async def retrieve_documents(state: AgentState) -> AgentState:
 
 
     except Exception as e:
-        # Handle retrieval errors and update the state accordingly
         return {
             **state,
             "retrieved_documents": [],
