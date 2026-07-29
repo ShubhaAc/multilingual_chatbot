@@ -14,11 +14,8 @@ DEVANAGARI_PATTERN = re.compile(r"[\u0900-\u097F]")
 
 
 NEPALI_FUNCTION_WORDS = [
-    # postpositions
     "ko", "ki", "ka", "ma", "lai", "bata", "samma", "dekhi", "sanga", "sita",
-    # question words
     "kati", "kasari", "kina", "ke", "kaha", "kahile", "kun", "ko",
-    # common copulas / verb endings (romanized Nepali verbs very often end in
    
     "cha", "chan", "chu", "chau", "ho", "hun", "vayo", "bhayo",
     "garne", "garcha", "garchu", "garchau", "gareko",
@@ -57,10 +54,7 @@ class TranslationOnlyResult(BaseModel):
 
 
 async def detect_language_and_translate(state: AgentState) -> AgentState:
-    """
-    Detects the language of the user query and translates it to English if necessary.
-    Updates the AgentState with detected language and English search query.
-    """
+
 
     user_query = state["user_query"]
 

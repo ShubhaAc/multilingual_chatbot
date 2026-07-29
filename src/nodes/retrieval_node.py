@@ -25,10 +25,7 @@ APPLY_MIN_SIMILARITY_TO_STRUCTURED = False
 
 @lru_cache(maxsize=None)
 def get_collection():
-    """
-    Get or create the ChromaDB collection for banking FAQs.
-    Uses LRU caching to avoid repeated initialization.
-    """
+
     client = chromadb.PersistentClient(path=PERSIST_DIR)
     embedding_fn = embedding_functions.OpenAIEmbeddingFunction(
         api_key=OPENAI_API_KEY,

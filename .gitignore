@@ -27,3 +27,14 @@ Thumbs.db
 *.log
 
 vectorstore/
+
+.pytest_cache/
+
+
+# Uploaded files
+uploads/
+
+
+# Local OCR/testing scripts
+ocr_timing_test.py
+ocr_model_compare.py

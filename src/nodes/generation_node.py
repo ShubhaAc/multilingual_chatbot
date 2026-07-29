@@ -1,10 +1,8 @@
 from functools import lru_cache
 from datetime import date
 import re
-
 import nepali_datetime
 from langchain_openai import ChatOpenAI
-
 from config import OPENAI_API_KEY, OPENAI_MODEL
 from src.observability import opik_tracer
 from src.prompts.banking_hours_prompt import build_banking_hours_prompt
@@ -31,7 +29,7 @@ LEXICON_BANNED_PATTERN = (
 
 
 def contains_banned_lexicon(text: str) -> str | None:
-    """Return the matched banned substring, or None if the text is clean."""
+    #Return the matched banned substring, or None if the text is clean.
     if not LEXICON_BANNED_PATTERN:
         return None
 
@@ -41,9 +39,7 @@ def contains_banned_lexicon(text: str) -> str | None:
 
 @lru_cache(maxsize=None)
 def get_generation_llm() -> ChatOpenAI:
-    """
-    Get a cached instance of the ChatOpenAI model for generation tasks.
-    """
+
     return ChatOpenAI(
         model=OPENAI_MODEL,
         api_key=OPENAI_API_KEY,
@@ -92,10 +88,7 @@ def describe_row_for_index(facts: dict) -> str:
 
 
 def build_day_availability_index(retrieved_documents: list[dict]) -> str:
-    """
-    Build a deterministic day-to-branches index from structured facts.
-    Only used for banking-hours queries.
-    """
+
     by_day: dict[str, list[str]] = {}
 
     for doc in retrieved_documents:
@@ -134,9 +127,7 @@ def build_day_availability_index(retrieved_documents: list[dict]) -> str:
 
 
 def format_context(retrieved_documents: list[dict]) -> str:
-    """
-    Format retrieved documents into a single context block for the LLM.
-    """
+
     if not retrieved_documents:
         return "No relevant context found."
 
@@ -152,9 +143,7 @@ def format_context(retrieved_documents: list[dict]) -> str:
 
 
 async def generate_answer(state: AgentState) -> AgentState:
-    """
-    Generate an answer using the retrieved context and the intent-specific prompt.
-    """
+
     user_query = state["user_query"]
     language_flag = state.get("detected_language") or "en"
     retrieved_documents = state.get("retrieved_documents", [])

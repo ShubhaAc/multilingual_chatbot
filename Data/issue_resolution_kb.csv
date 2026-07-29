@@ -1,0 +1,93 @@
+error_text_pattern,issue_class,response,next_step,escalation_required,priority
+"service blocked due to multiple unsuccessful attempts",service_blocked,"Your mobile banking service appears to be blocked due to multiple unsuccessful attempts.","Please contact your nearest branch or customer support to unblock your service.",true,1
+"invalid mpin",invalid_mpin,"The screen appears to show an invalid MPIN error.","Please enter the correct MPIN or use the MPIN reset option if needed.",false,2
+"incorrect mpin",invalid_mpin,"The screen appears to show an incorrect MPIN error.","Please re-enter your MPIN carefully or reset it if needed.",false,3
+"invalid otp",invalid_otp,"The screen appears to show an invalid OTP error.","Please retry using the latest OTP sent to your registered mobile number.",false,4
+"otp expired",invalid_otp,"The screen appears to show an expired OTP error.","Please request a new OTP and try again.",false,5
+"login failed",login_failed,"The screen appears to show a login failure.","Please check your login credentials and try again.",false,6
+"session expired",session_expired,"The screen appears to show that your session has expired.","Please log in again and retry the action.",false,7
+"device binding failed",device_binding_issue,"The screen appears to show a device binding issue.","Please retry the device binding process. If the issue continues, contact customer support.",true,8
+"unable to verify",verification_issue,"The screen appears to show a verification-related issue.","Please complete the required verification step and try again. If the issue continues, contact customer support.",true,9
+"network error",network_issue,"The screen appears to show a network-related issue.","Please check your internet connection and try again after some time.",false,10
+"server error",network_issue,"The screen appears to show a server-related issue.","Please try again after some time. If the problem continues, contact customer support.",false,11
+"request timed out",network_issue,"The screen appears to show a timeout issue.","Please check your internet connection and retry after some time.",false,12
+"transaction failed",transaction_failed,"The screen appears to show a transaction failure.","Please try the transaction again later. If the amount was debited but the transaction failed, contact customer support.",true,13
+"payment failed",transaction_failed,"The screen appears to show a payment failure.","Please try again later. If any amount was debited, contact customer support.",true,14
+"fund transfer failed",transaction_failed,"The screen appears to show a fund transfer failure.","Please retry the transfer later. If the amount was debited, contact customer support.",true,15
+"transaction pending",transaction_pending,"The screen appears to show that the transaction is pending.","Please wait for some time and check the transaction status again before retrying.",false,16
+"payment pending",transaction_pending,"The screen appears to show that the payment is pending.","Please wait for status confirmation before attempting the payment again.",false,17
+"insufficient balance",insufficient_balance,"The screen appears to show an insufficient balance error.","Please ensure you have enough available balance and try again.",false,18
+"limit exceeded",limit_exceeded,"The screen appears to show that a transaction limit has been exceeded.","Please try again with a smaller amount or contact customer support for limit-related help.",true,19
+"daily limit exceeded",limit_exceeded,"The screen appears to show that the daily transaction limit has been exceeded.","Please wait until the limit resets or contact customer support for assistance.",true,20
+"beneficiary not found",beneficiary_issue,"The screen appears to show a beneficiary-related issue.","Please verify the beneficiary details and try again.",false,21
+"invalid beneficiary",beneficiary_issue,"The screen appears to show an invalid beneficiary error.","Please check the beneficiary information and re-add the beneficiary if needed.",false,22
+"beneficiary registration failed",beneficiary_issue,"The screen appears to show a beneficiary registration issue.","Please try adding the beneficiary again. If the issue continues, contact customer support.",true,23
+"account locked",service_blocked,"The screen appears to show that your account or service is locked.","Please contact customer support or your nearest branch to restore access.",true,24
+"service temporarily blocked",service_blocked,"The screen appears to show that your service is temporarily blocked.","Please contact customer support or your nearest branch for unblocking assistance.",true,25
+"user blocked",service_blocked,"The screen appears to show that the user access is blocked.","Please contact customer support or your nearest branch to restore access.",true,26
+"account restricted",account_restricted,"The screen appears to show an account restriction issue.","Please contact customer support or your nearest branch for further assistance.",true,27
+"access denied",account_restricted,"The screen appears to show an access restriction issue.","Please verify your account status and contact customer support if needed.",true,28
+"unauthorized access",account_restricted,"The screen appears to show an unauthorized access issue.","Please try logging in again carefully. If the issue persists, contact customer support immediately.",true,29
+"verification failed",verification_issue,"The screen appears to show a verification failure.","Please complete the required verification step correctly and try again.",true,30
+"kyc not verified",verification_issue,"The screen appears to show a KYC verification issue.","Please complete or update your KYC details and try again.",true,31
+"identity verification failed",verification_issue,"The screen appears to show an identity verification issue.","Please retry the verification process. If the problem continues, contact customer support.",true,32
+"mobile number not registered",verification_issue,"The screen appears to show that the mobile number is not registered.","Please use your registered mobile number or contact customer support for assistance.",true,33
+"account not verified",verification_issue,"The screen appears to show that the account is not verified.","Please complete the required verification steps and try again.",true,34
+"app not responding",app_not_opening,"The issue appears related to the app not responding properly.","Please close and reopen the app, then try again. If needed, update the app to the latest version.",false,35
+"app crashed",app_crash,"The issue appears related to the app crashing.","Please reopen the app and update it if needed. If the problem continues, contact customer support.",false,36
+"something went wrong",unknown_error,"The screen shows a generic error message.","Please try again after some time. If the problem continues, contact customer support.",false,37
+"unable to process",unknown_error,"The screen shows that the request could not be processed.","Please try again later. If the issue continues, contact customer support.",false,38
+"try again later",unknown_error,"The screen suggests trying again later.","Please wait for some time and retry. If the issue continues, contact customer support.",false,39
+"technical error",unknown_error,"The screen appears to show a technical error.","Please try again after some time. If the problem continues, contact customer support.",false,40
+"otp not received",invalid_otp,"The screen appears to show an OTP delivery issue.","Please wait a moment and request a new OTP. Also make sure your registered mobile number is active and reachable.",false,41
+"too many unsuccessful attempts",service_blocked,"The screen appears to show that access is blocked due to multiple unsuccessful attempts.","Please wait if the app allows retry later, or contact customer support or your nearest branch to restore access.",true,42
+"invalid credentials",login_failed,"The screen appears to show an invalid credentials error.","Please check your login details carefully and try again.",false,43
+"password expired",login_failed,"The screen appears to show that the password has expired.","Please reset or update your password and then log in again.",false,44
+"service unavailable",network_issue,"The screen appears to show that the service is currently unavailable.","Please try again after some time. If the issue continues, contact customer support.",false,45
+"maintenance in progress",network_issue,"The screen appears to show that the service is under maintenance.","Please wait until maintenance is complete and try again later.",false,46
+"duplicate transaction",transaction_pending,"The screen appears to show a duplicate or repeated transaction issue.","Please check your transaction history before retrying. If money was deducted unexpectedly, contact customer support.",true,47
+"beneficiary already exists",beneficiary_issue,"The screen appears to show that the beneficiary is already registered.","Please check the existing beneficiary list before trying to add the same beneficiary again.",false,48
+"invalid account number",beneficiary_issue,"The screen appears to show an invalid account number or beneficiary detail issue.","Please verify the account details and try again.",false,49
+"transaction could not be completed",transaction_failed,"The screen appears to show that the transaction could not be completed.","Please try again later. If the amount was debited but the transaction did not complete, contact customer support.",true,50
+"insufficient funds",insufficient_balance,"The screen appears to show an insufficient funds error.","Please make sure enough balance is available in your account and try again.",false,51
+"low balance",insufficient_balance,"The screen appears to show a low balance issue.","Please check your account balance and retry after maintaining sufficient funds.",false,52
+"maximum limit exceeded",limit_exceeded,"The screen appears to show that the maximum transaction limit has been exceeded.","Please try a smaller amount or contact customer support for assistance.",true,53
+"minimum amount not met",limit_exceeded,"The screen appears to show that the required minimum amount condition was not met.","Please review the transaction amount and try again.",false,54
+"device not registered",device_binding_issue,"The screen appears to show that this device is not registered for the service.","Please complete device registration or binding again. If the issue continues, contact customer support.",true,55
+"device already registered",device_binding_issue,"The screen appears to show a device registration conflict.","Please contact customer support if you need to change or rebind your device.",true,56
+"binding unsuccessful",device_binding_issue,"The screen appears to show an unsuccessful device binding attempt.","Please retry the device binding process. If it still fails, contact customer support.",true,57
+"session timeout",session_expired,"The screen appears to show a session timeout.","Please log in again and retry the action.",false,58
+"your session has timed out",session_expired,"The screen appears to show that your session has timed out.","Please sign in again and continue.",false,59
+"operation timed out",network_issue,"The screen appears to show an operation timeout issue.","Please check your internet connection and try again after some time.",false,60
+"pin blocked",service_blocked,"The screen appears to show that the PIN or access is blocked.","Please contact customer support or your nearest branch for assistance in restoring access.",true,61
+"account disabled",service_blocked,"The screen appears to show that the account or service is disabled.","Please contact customer support or your nearest branch for help in reactivating the service.",true,62
+"user disabled",service_blocked,"The screen appears to show that user access is disabled.","Please contact customer support to restore access.",true,63
+"account dormant",account_restricted,"The screen appears to show that the account is dormant or restricted.","Please contact customer support or your nearest branch for further assistance.",true,64
+"account inactive",account_restricted,"The screen appears to show that the account is inactive.","Please contact customer support or your nearest branch for help reactivating the account or service.",true,65
+"beneficiary cooling period",beneficiary_issue,"The screen appears to show that the beneficiary is under a cooling period restriction.","Please wait until the cooling period ends before making the transaction.",false,66
+"beneficiary activation pending",beneficiary_issue,"The screen appears to show that beneficiary activation is still pending.","Please wait for activation confirmation before trying the transaction again.",false,67
+"invalid customer id",login_failed,"The screen appears to show an invalid customer ID or login detail issue.","Please verify your customer ID and try again.",false,68
+"username not found",login_failed,"The screen appears to show that the username or login ID was not found.","Please verify your login ID and try again.",false,69
+"account verification pending",verification_issue,"The screen appears to show that account verification is still pending.","Please wait for verification completion or contact customer support for assistance.",true,70
+"merchant unavailable",transaction_failed,"The screen appears to show that the merchant or payment endpoint is unavailable.","Please try again later or use another payment option if available.",false,71
+"unable to fetch account",network_issue,"The screen appears to show that account information could not be fetched.","Please check your connection and try again after some time.",false,72
+"unable to fetch balance",network_issue,"The screen appears to show that the balance could not be fetched.","Please try again after some time. If the issue continues, contact customer support.",false,73
+"balance unavailable",network_issue,"The screen appears to show that balance information is currently unavailable.","Please wait a while and try again later.",false,74
+"transaction reversed",transaction_pending,"The screen appears to show that the transaction was reversed.","Please check your account or transaction history for confirmation. Contact customer support if needed.",true,75
+"reversal pending",transaction_pending,"The screen appears to show that a reversal is pending.","Please wait for the final update before retrying the transaction.",false,76
+"beneficiary name mismatch",beneficiary_issue,"The screen appears to show a beneficiary detail mismatch.","Please verify the beneficiary details carefully before trying again.",false,77
+"invalid mobile number",verification_issue,"The screen appears to show an invalid mobile number issue.","Please verify the registered mobile number and try again.",true,78
+"registered mobile number mismatch",verification_issue,"The screen appears to show a mismatch with the registered mobile number.","Please use the correct registered mobile number or contact customer support.",true,79
+"customer verification required",verification_issue,"The screen appears to show that additional customer verification is required.","Please complete the required verification process and try again.",true,80
+"statement not available",statement_issue,"The screen appears to show that your account statement is not available.","Please try again after some time. If the issue continues, contact customer support.",false,81
+"unable to download statement",statement_issue,"The screen appears to show that the statement could not be downloaded.","Please check your internet connection and try again. If the issue continues, contact customer support.",false,82
+"statement generation failed",statement_issue,"The screen appears to show that statement generation failed.","Please try again after some time. If the problem continues, contact customer support.",false,83
+"unable to fetch statement",statement_issue,"The screen appears to show that your statement could not be fetched.","Please try again after some time. If the issue continues, contact customer support.",false,84
+"statement not found for this period",statement_issue,"The screen appears to show that no statement is available for the selected period.","Please select a different date range or contact customer support if you believe this is an error.",false,85
+"can be searched only for 30 days",statement_date_range_limit,"The screen shows that statements can only be searched within a 30-day window.","Please select a date range within the last 30 days and try again.",false,80
+"no statements found",statement_issue,"The screen appears to show that no statements were found for the selected period.","Please try a different date range within the last 30 days, or contact customer support if the issue continues.",false,86
+"unable to process your request",transaction_failed,"The screen appears to show a transaction failure.","Please try the transaction again later. If the amount was debited but the transaction failed, contact customer support.",true,5
+"invalid_transaction_state",transaction_failed,"The screen appears to show a transaction failure (invalid transaction state).","Please try the transaction again later. If the amount was debited but the transaction failed, contact customer support.",true,36
+"feature is not available to you",feature_not_available,"The screen shows that this feature is not available/permitted for your account.","Please contact your nearest branch to enable or request access to this feature.",true,10
+"not available to you",feature_not_available,"The screen shows that this service is not available/permitted for your account.","Please contact your nearest branch or customer support to enable or request access to this service.",true,11
+"fund transfer facility not available",feature_not_available,"The screen shows that this feature is not available/permitted for your account.","Please contact your nearest branch to enable or request access to this feature.",true,9
