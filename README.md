@@ -1,4 +1,4 @@
-# Multilingual Banking Support Chatbot — Laxmi Sunrise Bank
+# Multilingual Banking Support Chatbot
 
 A **FastAPI + LangGraph backend** for multilingual banking support, combining general banking RAG with stateful, multimodal troubleshooting.
 
